@@ -1,0 +1,1164 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Portfolio of Artem Kulinich, AI Engineer and Python Developer focused on GenAI, RAG systems, LLM integration, and backend automation.">
+  <title>Artem Kulinich | AI Engineer & Python Developer</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <style>
+    :root {
+      --bg: #07111f;
+      --bg-soft: #0c1828;
+      --panel: #111f31;
+      --panel-2: #13253a;
+      --line: rgba(154, 190, 222, 0.18);
+      --text: #eef6ff;
+      --muted: #a8b7c9;
+      --dim: #7f92a8;
+      --accent: #39d5ff;
+      --accent-2: #8a7dff;
+      --good: #76e3b5;
+      --warn: #ffd36f;
+      --shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+      --radius: 8px;
+      --mono: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+      --sans: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--sans);
+      color: var(--text);
+      background:
+        radial-gradient(circle at 18% 0%, rgba(57, 213, 255, 0.14), transparent 30rem),
+        radial-gradient(circle at 85% 18%, rgba(138, 125, 255, 0.12), transparent 32rem),
+        linear-gradient(180deg, #07111f 0%, #091320 42%, #08101c 100%);
+      line-height: 1.6;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .page {
+      min-height: 100vh;
+      overflow: hidden;
+    }
+
+    .shell {
+      width: min(1120px, calc(100% - 40px));
+      margin: 0 auto;
+    }
+
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      border-bottom: 1px solid var(--line);
+      background: rgba(7, 17, 31, 0.82);
+      backdrop-filter: blur(18px);
+    }
+
+    .nav-inner {
+      min-height: 72px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 760;
+      letter-spacing: 0;
+    }
+
+    .brand-mark {
+      width: 38px;
+      height: 38px;
+      display: grid;
+      place-items: center;
+      border: 1px solid rgba(57, 213, 255, 0.45);
+      border-radius: 8px;
+      color: var(--accent);
+      font-family: var(--mono);
+      background: rgba(57, 213, 255, 0.08);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .nav-links a {
+      padding: 10px 12px;
+      border-radius: 7px;
+    }
+
+    .nav-links a:hover,
+    .nav-links a:focus-visible {
+      color: var(--text);
+      background: rgba(255, 255, 255, 0.06);
+      outline: none;
+    }
+
+    .hero {
+      min-height: calc(100vh - 72px);
+      display: grid;
+      align-items: center;
+      padding: 56px 0 44px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.02fr) minmax(360px, 0.78fr);
+      gap: 48px;
+      align-items: center;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      margin: 0 0 18px;
+      color: var(--accent);
+      font-family: var(--mono);
+      font-size: 0.88rem;
+    }
+
+    .pulse {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--good);
+      box-shadow: 0 0 0 8px rgba(118, 227, 181, 0.12);
+    }
+
+    h1,
+    h2,
+    h3,
+    p {
+      margin-top: 0;
+    }
+
+    h1 {
+      margin-bottom: 18px;
+      font-size: clamp(2.6rem, 7vw, 5.7rem);
+      line-height: 0.95;
+      letter-spacing: 0;
+    }
+
+    .role {
+      margin-bottom: 22px;
+      color: var(--muted);
+      font-size: clamp(1.08rem, 2vw, 1.35rem);
+      max-width: 760px;
+    }
+
+    .role strong {
+      color: var(--text);
+      font-weight: 720;
+    }
+
+    .hero-actions,
+    .contact-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 30px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      min-height: 46px;
+      padding: 0 16px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--text);
+      font-weight: 690;
+      cursor: pointer;
+      transition: transform 160ms ease, border-color 160ms ease, background 160ms ease;
+    }
+
+    .btn:hover,
+    .btn:focus-visible {
+      transform: translateY(-1px);
+      border-color: rgba(57, 213, 255, 0.55);
+      background: rgba(57, 213, 255, 0.1);
+      outline: none;
+    }
+
+    .btn.primary {
+      border-color: rgba(57, 213, 255, 0.68);
+      background: linear-gradient(135deg, rgba(57, 213, 255, 0.95), rgba(138, 125, 255, 0.92));
+      color: #05101d;
+    }
+
+    .metrics {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 38px;
+      max-width: 720px;
+    }
+
+    .metric {
+      min-height: 108px;
+      padding: 16px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: rgba(255, 255, 255, 0.035);
+    }
+
+    .metric b {
+      display: block;
+      color: var(--text);
+      font-size: 1.5rem;
+      line-height: 1.1;
+    }
+
+    .metric span {
+      display: block;
+      margin-top: 8px;
+      color: var(--dim);
+      font-size: 0.88rem;
+      line-height: 1.35;
+    }
+
+    .terminal {
+      border: 1px solid rgba(154, 190, 222, 0.22);
+      border-radius: var(--radius);
+      background: rgba(6, 13, 23, 0.9);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .terminal-bar {
+      min-height: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 0 14px;
+      border-bottom: 1px solid var(--line);
+      color: var(--dim);
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      background: rgba(255, 255, 255, 0.035);
+    }
+
+    .dots {
+      display: flex;
+      gap: 7px;
+    }
+
+    .dots span {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #ff6b6b;
+    }
+
+    .dots span:nth-child(2) {
+      background: #ffd36f;
+    }
+
+    .dots span:nth-child(3) {
+      background: #76e3b5;
+    }
+
+    .terminal-body {
+      min-height: 390px;
+      padding: 20px;
+      font-family: var(--mono);
+      font-size: 0.9rem;
+      color: #d9ecff;
+    }
+
+    .line {
+      display: block;
+      min-height: 1.55em;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    .line .prompt {
+      color: var(--accent);
+    }
+
+    .line .ok {
+      color: var(--good);
+    }
+
+    .line .warn {
+      color: var(--warn);
+    }
+
+    .cursor {
+      display: inline-block;
+      width: 8px;
+      height: 1.1em;
+      margin-left: 3px;
+      vertical-align: -0.15em;
+      background: var(--accent);
+      animation: blink 1s steps(2, start) infinite;
+    }
+
+    @keyframes blink {
+      50% {
+        opacity: 0;
+      }
+    }
+
+    section {
+      padding: 74px 0;
+      border-top: 1px solid var(--line);
+    }
+
+    .section-head {
+      display: grid;
+      grid-template-columns: 0.55fr 1fr;
+      gap: 34px;
+      align-items: start;
+      margin-bottom: 30px;
+    }
+
+    .section-kicker {
+      margin-bottom: 10px;
+      color: var(--accent);
+      font-family: var(--mono);
+      font-size: 0.82rem;
+      text-transform: uppercase;
+    }
+
+    h2 {
+      margin-bottom: 0;
+      font-size: clamp(1.8rem, 3vw, 2.7rem);
+      line-height: 1.05;
+      letter-spacing: 0;
+    }
+
+    .section-copy {
+      color: var(--muted);
+      font-size: 1.02rem;
+    }
+
+    .about-grid,
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 0.72fr 1fr;
+      gap: 24px;
+      align-items: stretch;
+    }
+
+    .profile-panel,
+    .stack-panel,
+    .timeline-item,
+    .project-card,
+    .edu-panel,
+    .contact-panel {
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: rgba(255, 255, 255, 0.04);
+    }
+
+    .profile-panel {
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 26px;
+    }
+
+    .avatar {
+      width: 116px;
+      height: 116px;
+      border-radius: 8px;
+      border: 1px solid rgba(57, 213, 255, 0.45);
+      object-fit: cover;
+      object-position: center 24%;
+      background: #0b1727;
+    }
+
+    .profile-panel p {
+      color: var(--muted);
+      margin-bottom: 0;
+    }
+
+    .quick-facts {
+      display: grid;
+      gap: 10px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
+
+    .quick-facts b {
+      color: var(--text);
+      font-weight: 680;
+    }
+
+    .stack-panel {
+      padding: 24px;
+    }
+
+    .stack-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .stack-group {
+      padding: 16px;
+      border: 1px solid rgba(154, 190, 222, 0.14);
+      border-radius: var(--radius);
+      background: rgba(3, 9, 17, 0.32);
+    }
+
+    .stack-group h3 {
+      margin-bottom: 10px;
+      color: var(--text);
+      font-size: 1rem;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      min-height: 28px;
+      padding: 0 9px;
+      border: 1px solid rgba(154, 190, 222, 0.18);
+      border-radius: 7px;
+      color: #cfe0f4;
+      background: rgba(255, 255, 255, 0.04);
+      font-family: var(--mono);
+      font-size: 0.76rem;
+    }
+
+    .timeline {
+      display: grid;
+      gap: 16px;
+    }
+
+    .timeline-item {
+      display: grid;
+      grid-template-columns: 240px 1fr;
+      gap: 24px;
+      padding: 24px;
+    }
+
+    .time {
+      color: var(--accent);
+      font-family: var(--mono);
+      font-size: 0.86rem;
+    }
+
+    .timeline-item h3,
+    .project-card h3 {
+      margin-bottom: 4px;
+      font-size: 1.22rem;
+    }
+
+    .company,
+    .project-meta {
+      color: var(--dim);
+      font-family: var(--mono);
+      font-size: 0.84rem;
+    }
+
+    .bullets {
+      margin: 16px 0 0;
+      padding-left: 19px;
+      color: var(--muted);
+    }
+
+    .bullets li + li {
+      margin-top: 8px;
+    }
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .project-card {
+      min-height: 100%;
+      display: flex;
+      flex-direction: column;
+      padding: 22px;
+      gap: 16px;
+      background:
+        linear-gradient(180deg, rgba(57, 213, 255, 0.04), transparent 42%),
+        rgba(255, 255, 255, 0.04);
+    }
+
+    .project-top {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      align-items: flex-start;
+    }
+
+    .badge {
+      flex: 0 0 auto;
+      min-height: 28px;
+      padding: 4px 8px;
+      border: 1px solid rgba(57, 213, 255, 0.28);
+      border-radius: 7px;
+      color: var(--accent);
+      background: rgba(57, 213, 255, 0.08);
+      font-family: var(--mono);
+      font-size: 0.74rem;
+    }
+
+    .project-card p {
+      color: var(--muted);
+      margin-bottom: 0;
+    }
+
+    details {
+      color: var(--muted);
+    }
+
+    summary {
+      width: fit-content;
+      color: var(--accent);
+      cursor: pointer;
+      font-weight: 680;
+    }
+
+    .project-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: auto;
+    }
+
+    .btn.small {
+      min-height: 38px;
+      padding: 0 12px;
+      font-size: 0.9rem;
+    }
+
+    .education-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+    }
+
+    .edu-panel {
+      padding: 24px;
+    }
+
+    .edu-panel h3 {
+      margin-bottom: 8px;
+    }
+
+    .edu-panel p {
+      color: var(--muted);
+      margin-bottom: 0;
+    }
+
+    .contact-panel {
+      padding: 26px;
+    }
+
+    .contact-panel p {
+      color: var(--muted);
+    }
+
+    .contact-list {
+      display: grid;
+      gap: 10px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      font-family: var(--mono);
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .contact-list a:hover {
+      color: var(--accent);
+    }
+
+    footer {
+      padding: 28px 0 38px;
+      color: var(--dim);
+      border-top: 1px solid var(--line);
+      font-size: 0.9rem;
+    }
+
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    @media (max-width: 900px) {
+      .hero-grid,
+      .section-head,
+      .about-grid,
+      .contact-grid,
+      .timeline-item,
+      .education-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero {
+        min-height: auto;
+      }
+
+      .terminal-body {
+        min-height: 310px;
+      }
+
+      .projects-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 720px) {
+      .shell {
+        width: min(100% - 28px, 1120px);
+      }
+
+      .nav-inner {
+        min-height: auto;
+        padding: 14px 0;
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .nav-links {
+        width: 100%;
+        overflow-x: auto;
+        padding-bottom: 2px;
+      }
+
+      .hero {
+        padding-top: 42px;
+      }
+
+      .metrics,
+      .stack-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .project-top {
+        flex-direction: column;
+      }
+
+      section {
+        padding: 54px 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <nav class="nav" aria-label="Primary navigation">
+      <div class="shell nav-inner">
+        <a class="brand" href="#top" aria-label="Artem Kulinich home">
+          <span class="brand-mark">AK</span>
+          <span>Artem Kulinich</span>
+        </a>
+        <div class="nav-links">
+          <a href="#about">About</a>
+          <a href="#experience">Experience</a>
+          <a href="#projects">Projects</a>
+          <a href="#education">Education</a>
+          <a href="#contact">Contact</a>
+        </div>
+      </div>
+    </nav>
+
+    <main id="top">
+      <header class="hero">
+        <div class="shell hero-grid">
+          <div>
+            <p class="eyebrow"><span class="pulse" aria-hidden="true"></span>Available for AI/backend roles</p>
+            <h1>AI Engineer building useful systems, not demos.</h1>
+            <p class="role">
+              I am <strong>Artem Kulinich</strong>, a Python developer in Wroclaw focused on GenAI,
+              RAG pipelines, LLM integrations, backend automation, and data workflows that survive
+              real operational pressure.
+            </p>
+            <div class="hero-actions">
+              <a class="btn primary" href="#projects">View My Work</a>
+              <a class="btn" href="#contact">Get In Touch</a>
+              <a class="btn" href="https://github.com/Kulya05" target="_blank" rel="noreferrer">GitHub</a>
+            </div>
+            <div class="metrics" aria-label="Profile highlights">
+              <div class="metric">
+                <b>122k</b>
+                <span>rows processed in an operations pipeline in about 17 seconds</span>
+              </div>
+              <div class="metric">
+                <b>5</b>
+                <span>portfolio projects across AI, data automation, backend, and commerce</span>
+              </div>
+              <div class="metric">
+                <b>C1</b>
+                <span>English, with Polish B2 and Ukrainian native communication</span>
+              </div>
+            </div>
+          </div>
+
+          <aside class="terminal" aria-label="Animated engineering terminal preview">
+            <div class="terminal-bar">
+              <div class="dots" aria-hidden="true"><span></span><span></span><span></span></div>
+              <span>rag_pipeline.py</span>
+            </div>
+            <div class="terminal-body" id="terminalLog" aria-live="polite"></div>
+          </aside>
+        </div>
+      </header>
+
+      <section id="about">
+        <div class="shell">
+          <div class="section-head">
+            <div>
+              <p class="section-kicker">About</p>
+              <h2>Backend-first AI engineering with operational instincts.</h2>
+            </div>
+            <p class="section-copy">
+              I like systems where the AI part is only one component of a reliable pipeline:
+              ingestion, validation, retrieval, generation, reporting, monitoring, and handoff.
+              My work spans RAG applications, LLM provider abstractions, data cleaning, warehouse
+              reporting, and API-driven backend services.
+            </p>
+          </div>
+
+          <div class="about-grid">
+            <div class="profile-panel">
+              <div>
+                <img class="avatar" src="artem-kulinich.png" alt="Artem Kulinich" />
+              </div>
+              <p>
+                Based in Wroclaw, Poland. BSc in Cloud Applications Programming from WSB Merito
+                Wroclaw, with coursework across cloud architecture, databases, APIs, DevOps,
+                cybersecurity, and system design.
+              </p>
+              <ul class="quick-facts">
+                <li><b>Focus:</b> GenAI, RAG, automation, backend systems</li>
+                <li><b>Cloud:</b> Azure App Service, Active Directory, Key Vault, Cosmos DB</li>
+                <li><b>Languages:</b> English C1, Polish B2, Ukrainian Native</li>
+              </ul>
+            </div>
+
+            <div class="stack-panel">
+              <div class="stack-grid">
+                <div class="stack-group">
+                  <h3>Core</h3>
+                  <div class="tags">
+                    <span class="tag">Python</span>
+                    <span class="tag">TypeScript</span>
+                    <span class="tag">SQL</span>
+                    <span class="tag">pandas</span>
+                    <span class="tag">NumPy</span>
+                  </div>
+                </div>
+                <div class="stack-group">
+                  <h3>AI & LLM</h3>
+                  <div class="tags">
+                    <span class="tag">RAG</span>
+                    <span class="tag">ChromaDB</span>
+                    <span class="tag">Claude API</span>
+                    <span class="tag">OpenAI API</span>
+                    <span class="tag">Groq API</span>
+                  </div>
+                </div>
+                <div class="stack-group">
+                  <h3>Backend</h3>
+                  <div class="tags">
+                    <span class="tag">NestJS</span>
+                    <span class="tag">REST APIs</span>
+                    <span class="tag">Socket.io</span>
+                    <span class="tag">PostgreSQL</span>
+                    <span class="tag">Prisma</span>
+                  </div>
+                </div>
+                <div class="stack-group">
+                  <h3>Tools</h3>
+                  <div class="tags">
+                    <span class="tag">Docker</span>
+                    <span class="tag">GitHub Actions</span>
+                    <span class="tag">Power Query</span>
+                    <span class="tag">Streamlit</span>
+                    <span class="tag">Shopify Liquid</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="experience">
+        <div class="shell">
+          <div class="section-head">
+            <div>
+              <p class="section-kicker">Experience</p>
+              <h2>Automation, data operations, and technical teaching.</h2>
+            </div>
+            <p class="section-copy">
+              My practical experience sits where engineering meets business operations: finding
+              manual workflows, turning them into reproducible pipelines, and documenting them so
+              teams can keep moving without tribal knowledge.
+            </p>
+          </div>
+
+          <div class="timeline">
+            <article class="timeline-item">
+              <div>
+                <div class="time">Apr 2025 - Present</div>
+                <div class="company">DSV Global Transport, Wroclaw</div>
+              </div>
+              <div>
+                <h3>Data & Operations Assistant</h3>
+                <ul class="bullets">
+                  <li>Built a Python + Anthropic Claude API reporting pipeline: unstructured input to validation to structured report.</li>
+                  <li>Identified and formalized a manual weekly process, then automated it without external handoff.</li>
+                  <li>Work daily with 100k+ row datasets across Excel, Power Query, data cleaning, field mapping, and anomaly detection.</li>
+                  <li>Document processes so team members can execute and maintain workflows without oral explanation.</li>
+                  <li>Operate in an international corporate environment with English communication.</li>
+                </ul>
+              </div>
+            </article>
+
+            <article class="timeline-item">
+              <div>
+                <div class="time">2025</div>
+                <div class="company">Synebo Academy</div>
+              </div>
+              <div>
+                <h3>Participant, Salesforce Developer Program</h3>
+                <ul class="bullets">
+                  <li>Completed the Salesforce Developer program at Synebo Academy.</li>
+                  <li>Studied Apex backend concepts and Lightning Web Components frontend patterns.</li>
+                  <li>Earned the Salesforce Developer diploma, Synebo Academy #SD000049.</li>
+                </ul>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="projects">
+        <div class="shell">
+          <div class="section-head">
+            <div>
+              <p class="section-kicker">Projects</p>
+              <h2>Selected work with honest demos.</h2>
+            </div>
+            <p class="section-copy">
+              Some projects are browser-ready. Others are CLI tools, bots, or backend services, so
+              the right proof is source code, screenshots, README architecture, or a terminal run
+              rather than a forced live web demo.
+            </p>
+          </div>
+
+          <div class="projects-grid">
+            <article class="project-card">
+              <div class="project-top">
+                <div>
+                  <h3>RAG Knowledge Base Chatbot</h3>
+                  <div class="project-meta">Solo project, 2026</div>
+                </div>
+                <span class="badge">RAG</span>
+              </div>
+              <p>
+                End-to-end retrieval-augmented generation pipeline from PDF ingestion to cited
+                answers. Uses local embeddings, ChromaDB similarity search, interchangeable Claude
+                and Groq generators, and a Streamlit UI.
+              </p>
+              <div class="tags">
+                <span class="tag">Python</span>
+                <span class="tag">ChromaDB</span>
+                <span class="tag">sentence-transformers</span>
+                <span class="tag">PyMuPDF</span>
+                <span class="tag">Streamlit</span>
+              </div>
+              <details>
+                <summary>View details</summary>
+                <p>
+                  Includes word-based chunking with overlap, source citations with file name,
+                  page number and similarity score, provider-agnostic generator classes, and unit
+                  tests using fake LLM and ChromaDB clients to avoid live API costs.
+                </p>
+              </details>
+              <div class="project-actions">
+                <a class="btn small primary" href="https://github.com/Kulya05/rag-knowledge-base-chatbot" target="_blank" rel="noreferrer">GitHub</a>
+              </div>
+            </article>
+
+            <article class="project-card">
+              <div class="project-top">
+                <div>
+                  <h3>Warehouse Optimizer</h3>
+                  <div class="project-meta">Solo project, 2026</div>
+                </div>
+                <span class="badge">Data Ops</span>
+              </div>
+              <p>
+                Daily operations briefing generator for CSV/XLSX inputs. A deterministic rule
+                engine detects anomalies before a compact LLM summary is generated from processed
+                data, not raw sensitive rows.
+              </p>
+              <div class="tags">
+                <span class="tag">Python</span>
+                <span class="tag">pandas</span>
+                <span class="tag">NumPy</span>
+                <span class="tag">openpyxl</span>
+                <span class="tag">Groq API</span>
+              </div>
+              <details>
+                <summary>View details</summary>
+                <p>
+                  Reads CSV/XLSX with delimiter detection, flags negative stock, low stock,
+                  delayed shipments, late receipts and priority incidents, supports offline
+                  fallback reports, and outputs date-stamped TXT and Markdown files.
+                </p>
+              </details>
+              <div class="project-actions">
+                <a class="btn small primary" href="https://github.com/Kulya05/warehouse-optimizer" target="_blank" rel="noreferrer">GitHub</a>
+              </div>
+            </article>
+
+            <article class="project-card">
+              <div class="project-top">
+                <div>
+                  <h3>Smart Mafia AI Voice Narrator</h3>
+                  <div class="project-meta">Team project, 2025</div>
+                </div>
+                <span class="badge">Backend</span>
+              </div>
+              <p>
+                AI microservice for real-time voice and text narration in a multiplayer game. My
+                role covered the AI service and the contracts between auth, game, and AI services.
+              </p>
+              <div class="tags">
+                <span class="tag">NestJS</span>
+                <span class="tag">TypeScript</span>
+                <span class="tag">OpenAI API</span>
+                <span class="tag">Socket.io</span>
+                <span class="tag">PostgreSQL</span>
+              </div>
+              <details>
+                <summary>View details</summary>
+                <p>
+                  Designed REST API contracts and Swagger documentation before implementation,
+                  built AI narration and chat endpoints, wired Socket.io events for timestamped
+                  broadcasts, and used Docker Compose, Prisma, GitHub Actions, and tests.
+                </p>
+              </details>
+              <div class="project-actions">
+                <a class="btn small primary" href="https://github.com/Kulya05/smart-mafia-portfolio/tree/main" target="_blank" rel="noreferrer">GitHub</a>
+              </div>
+            </article>
+
+            <article class="project-card">
+              <div class="project-top">
+                <div>
+                  <h3>Sui Grid Trading Bot</h3>
+                  <div class="project-meta">Solo project, 2026</div>
+                </div>
+                <span class="badge">Automation</span>
+              </div>
+              <p>
+                Automated grid trading bot for Sui Mainnet using DeepBook V3 and a Telegram
+                control interface. Designed around fault tolerance, stale-data avoidance, and
+                transaction safety.
+              </p>
+              <div class="tags">
+                <span class="tag">Python</span>
+                <span class="tag">pysui</span>
+                <span class="tag">DeepBook V3</span>
+                <span class="tag">MEXC REST</span>
+                <span class="tag">aiogram</span>
+              </div>
+              <details>
+                <summary>View details</summary>
+                <p>
+                  Supports SUI/USDC and DEEP/USDC pairs, volatility pause above 3% price movement,
+                  transaction locking, DeepBook Indexer as primary feed, MEXC fallback, and
+                  environment-variable secrets.
+                </p>
+              </details>
+              <div class="project-actions">
+                <a class="btn small primary" href="https://github.com/Kulya05/gridbot-sui" target="_blank" rel="noreferrer">GitHub</a>
+              </div>
+            </article>
+
+            <article class="project-card">
+              <div class="project-top">
+                <div>
+                  <h3>E-Commerce Platform</h3>
+                  <div class="project-meta">Solo project, 2025 - Present</div>
+                </div>
+                <span class="badge">Live</span>
+              </div>
+              <p>
+                International Shopify dropshipping store built independently from architecture to
+                production. Covers product lifecycle, cart and payment integrations, and upsell
+                flows.
+              </p>
+              <div class="tags">
+                <span class="tag">Shopify</span>
+                <span class="tag">Liquid</span>
+                <span class="tag">JavaScript</span>
+                <span class="tag">REST API</span>
+              </div>
+              <div class="project-actions">
+                <a class="btn small primary" href="https://0csg6b-b0.myshopify.com" target="_blank" rel="noreferrer">Live Demo</a>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="education">
+        <div class="shell">
+          <div class="section-head">
+            <div>
+              <p class="section-kicker">Education & Languages</p>
+              <h2>Cloud background, practical communication.</h2>
+            </div>
+            <p class="section-copy">
+              The academic base is cloud applications programming; the working language mix is
+              English, Polish, and Ukrainian.
+            </p>
+          </div>
+
+          <div class="education-grid">
+            <article class="edu-panel">
+              <h3>BSc Cloud Applications Programming</h3>
+              <p>
+                WSB Merito Wroclaw, 2023-2026. Degree awarded. Focus areas include cloud
+                architecture with Azure, databases, APIs, DevOps, cybersecurity, and system design.
+              </p>
+            </article>
+            <article class="edu-panel">
+              <h3>Languages</h3>
+              <p>English C1, Polish B2 communicative, Ukrainian Native.</p>
+              <div class="tags" style="margin-top:16px">
+                <span class="tag">English C1</span>
+                <span class="tag">Polish B2</span>
+                <span class="tag">Ukrainian Native</span>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="contact">
+        <div class="shell contact-grid">
+          <div>
+            <p class="section-kicker">Contact</p>
+            <h2>Let us talk about AI systems that need to work outside the notebook.</h2>
+          </div>
+          <div class="contact-panel">
+            <p>
+              Best for AI Engineer, Python Developer, backend automation, and data workflow roles.
+              I am based in Wroclaw and open to remote, hybrid, and local opportunities.
+            </p>
+            <ul class="contact-list">
+              <li>Email: <a href="mailto:artemwork05@gmail.com">artemwork05@gmail.com</a></li>
+              <li>Phone: <a href="tel:+48507954710">+48 507 954 710</a></li>
+              <li>LinkedIn: <a href="https://linkedin.com/in/artem-kulinich-3ab6482a9" target="_blank" rel="noreferrer">linkedin.com/in/artem-kulinich-3ab6482a9</a></li>
+              <li>GitHub: <a href="https://github.com/Kulya05" target="_blank" rel="noreferrer">github.com/Kulya05</a></li>
+            </ul>
+            <div class="contact-actions">
+              <a class="btn primary" href="mailto:artemwork05@gmail.com?subject=Portfolio%20contact%20-%20AI%20Engineer">Email Me</a>
+              <a class="btn" href="https://linkedin.com/in/artem-kulinich-3ab6482a9" target="_blank" rel="noreferrer">LinkedIn</a>
+              <a class="btn" href="https://github.com/Kulya05" target="_blank" rel="noreferrer">GitHub</a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="shell footer-inner">
+        <span>© 2026 Artem Kulinich</span>
+        <span>A one-page professional resume. All rights reserved.</span>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    const log = document.querySelector("#terminalLog");
+    const rows = [
+      '<span class="prompt">$</span> python ingest.py docs/*.pdf',
+      '<span class="ok">OK</span> extracted text with PyMuPDF',
+      '<span class="ok">OK</span> chunked pages with overlap',
+      '<span class="prompt">$</span> embed --model sentence-transformers',
+      '<span class="ok">OK</span> vectors stored in ChromaDB',
+      '<span class="prompt">$</span> ask "What changed in the shipment report?"',
+      '<span class="warn">retrieval</span> top_k=5 cosine similarity',
+      '<span class="ok">Claude/Groq</span> generated cited answer in seconds'
+    ];
+
+    let index = 0;
+
+    function renderLine() {
+      if (!log) return;
+      if (index >= rows.length) {
+        setTimeout(() => {
+          log.innerHTML = "";
+          index = 0;
+          renderLine();
+        }, 2800);
+        return;
+      }
+
+      const line = document.createElement("span");
+      line.className = "line";
+      line.innerHTML = rows[index];
+      log.appendChild(line);
+      index += 1;
+
+      const cursor = document.createElement("span");
+      cursor.className = "cursor";
+      cursor.setAttribute("aria-hidden", "true");
+      line.appendChild(cursor);
+
+      setTimeout(() => {
+        cursor.remove();
+        renderLine();
+      }, index === rows.length ? 1200 : 520);
+    }
+
+    renderLine();
+  </script>
+</body>
+</html>
